@@ -27,7 +27,7 @@ or `curl int.gl | sh` if you are in a secure environment. To view the code first
 
 A zero-dependency shell script for (curl | sh). It prevents script tampering and version mismatches by verifying the SHA-256 hash of the payload before execution.
 
-- Zero Contamination: Automatically strips the parent launcher routine, keeping your actual payload's hash independent of script changes.
+- Zero Contamination: Automatically strips the parent launcher routine, keeping the actual payload's hash independent of script changes.
 - Clean Log Routing: Diverts all internal verification logs to stderr (>&2) to avoid polluting data payloads (stdout).
 
 ## Notes

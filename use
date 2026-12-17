@@ -10,7 +10,7 @@ if [ "$DEBUG" = "1" ]; then
     echo "Notice: Script hash verification will be bypassed." >&2 
 fi
 
-EXPECTED_HASH="b2809ff245bdd9c68db4025272017e615ccfc7bf21ddad3f7b95b3cef9a089b1"
+EXPECTED_HASH="1077c916f074b367797d3f7a49656993d5a7b63cd9ea28fd639c897047aa7bcd"
 
 calc_self_sha256() {
     local target_file="$1"
@@ -52,10 +52,11 @@ DISCLOSURE_DATE_JA="2026年10月21日"
 DISCLOSURE_DATE_EN="Oct 21, 2026"
 
 SAFE_VERSIONS="
-8.5:13
-8.4:28
-8.3:37
-8.2:36
+8.6:1
+8.5:14
+8.4:29
+8.3:38
+8.2:37
 "
 # EOL versions
 EOL_VERSIONS="8.1 8.0 7. 5."
