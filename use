@@ -10,7 +10,7 @@ if [ "$DEBUG" = "1" ]; then
     echo "Notice: Script hash verification will be bypassed." >&2 
 fi
 
-EXPECTED_HASH="49a0fcbbb411d49ad8f1bba8baee245b39ebb520a9cdf85fd5ea90c4fdfb6361"
+EXPECTED_HASH="d7fec46bd1007e8ec7c1998a41d7a6bd1edd2a142474e37cd091d8c482f39dc1"
 
 calc_self_sha256() {
     local target_file="$1"
@@ -47,9 +47,9 @@ if [ "$CURRENT_HASH" != "$EXPECTED_HASH" ]; then
 fi
 
 # ACTUAL_START
-CVE_IDS="CVE-2026-109618 / CVE-2026-109619"
-DISCLOSURE_DATE_JA="2026年10月21日"
-DISCLOSURE_DATE_EN="Oct 21, 2026"
+# CVE_IDS="CVE-2026-109618 / CVE-2026-109619"
+DISCLOSURE_DATE_JA="2026年12月18日"
+DISCLOSURE_DATE_EN="Dec 18, 2026"
 
 SAFE_VERSIONS="
 8.6:1
@@ -77,14 +77,14 @@ else
     IS_JA=0
 fi
 
-msg_start_ja="${BOLD}[INFO] ${CVE_IDS} (PHP脆弱性/${DISCLOSURE_DATE_JA}) の簡易診断を開始します...${RESET}"
-msg_start_en="${BOLD}[INFO] Starting integrity check for ${CVE_IDS} (PHP Vulnerabilities: ${DISCLOSURE_DATE_EN})...${RESET}"
+msg_start_ja="${BOLD}[INFO] PHP脆弱性/${DISCLOSURE_DATE_JA} の簡易診断を開始します...${RESET}"
+msg_start_en="${BOLD}[INFO] Starting integrity check: PHP Vulnerabilities as of ${DISCLOSURE_DATE_EN}...${RESET}"
 
 msg_no_php_ja="${CYAN}判定結果: 影響なし (PHP未導入)${RESET}"
 msg_no_php_en="${CYAN}Result: No Impact (PHP is not installed)${RESET}"
 
-msg_current_php_ja="現在のPHPバージョン: %s"
-msg_current_php_en="Current PHP version: %s"
+msg_current_php_ja="PHPバージョン: %s"
+msg_current_php_en="PHP version: %s"
 
 msg_php_match_ja="${RED}【警告】対象の脆弱性バージョン（未対策）に合致しました。アップデートが必要です。${RESET}"
 msg_php_match_en="${RED}[WARNING] Target vulnerability version matched. Update (Restart) required.${RESET}"
@@ -105,7 +105,7 @@ msg_exec_restart_en="${BOLD}[EXEC] Executing the following commands for package 
 msg_apt_update_ja="パッケージインデックスを更新中 (%s)..."
 msg_apt_update_en="Updating package index (%s)..."
 msg_apt_install_ja="PHP関連パッケージをアップデート中 (%s)..."
-msg_apt_install_en="Upgrading PHP packages strictly (%s)..."
+msg_apt_install_en="Upgrading PHP packages (%s)..."
 
 msg_web_done_ja="Apache (%s) を再起動しました。"
 msg_web_done_en="Apache (%s) restarted."
@@ -131,7 +131,7 @@ httpd=$(if [ "$(uname)" = "Darwin" ]; then echo "apachectl"; else command -v htt
 httpdctl=$(if [ -f "/usr/sbin/apachectl" ]; then echo "/usr/sbin/apachectl"; else echo "$httpd"; fi);
 kcomm=$(if [ "$httpd" = "httpd" ]; then printf " -k "; else printf ""; fi);
 
-printf "Setting httpd='%s' packagemanager='%s'\n\n" "$httpd" "$packm"
+echo ""
 
 # ==========================================
 # 2. PHPの有無とバージョンの特定
