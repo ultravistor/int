@@ -10,7 +10,7 @@ if [ "$DEBUG" = "1" ]; then
     echo "Notice: Script hash verification will be bypassed." >&2 
 fi
 
-EXPECTED_HASH="1077c916f074b367797d3f7a49656993d5a7b63cd9ea28fd639c897047aa7bcd"
+EXPECTED_HASH="49a0fcbbb411d49ad8f1bba8baee245b39ebb520a9cdf85fd5ea90c4fdfb6361"
 
 calc_self_sha256() {
     local target_file="$1"
